@@ -1,0 +1,118 @@
+.dp {
+  position: relative;
+}
+
+.dp__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--paper);
+  text-align: start;
+  transition: border-color 0.2s;
+}
+
+.dp__trigger:hover,
+.dp__trigger[aria-expanded="true"] {
+  border-color: var(--plum);
+}
+
+.dp__trigger.is-invalid {
+  border-color: var(--error);
+}
+
+.dp__trigger svg {
+  flex: none;
+  fill: none;
+  stroke: var(--plum);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+.dp__placeholder {
+  color: var(--muted);
+}
+
+.dp__panel {
+  position: absolute;
+  z-index: 30;
+  inset-inline-start: 0;
+  top: calc(100% + 6px);
+  width: 300px;
+  max-width: calc(100vw - 32px);
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+  box-shadow: 0 18px 40px var(--shadow);
+}
+
+.dp__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.dp__head strong {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+}
+
+.dp__head button {
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  font-size: 1.4rem;
+  line-height: 1;
+  color: var(--plum);
+}
+
+.dp__head button:hover {
+  background: var(--blush);
+}
+
+.dp__grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+  text-align: center;
+}
+
+.dp__weekdays {
+  margin-bottom: 4px;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.dp__day {
+  height: 36px;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+  font-size: 0.92rem;
+}
+
+.dp__day:hover:not(:disabled) {
+  background: var(--blush);
+}
+
+.dp__day.is-today {
+  border-color: var(--champagne);
+}
+
+.dp__day.is-selected {
+  background: var(--plum);
+  color: var(--on-plum);
+}
+
+.dp__day:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}

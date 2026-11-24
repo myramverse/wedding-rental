@@ -1,0 +1,374 @@
+:root {
+  /* الوضع الفاتح: عاجي وبيج (سكري) مع أزرق سماوي */
+  color-scheme: light;
+  --porcelain: #fbf8f2;
+  --paper: #fffdf9;
+  --ink: #26221d;
+  --muted: #6f665b;
+  --line: #e7dccb;
+  --blush: #efe6d8;
+  --sand: #d9c9ae;
+  --plum: #2f6f93;
+  --plum-dark: #1d4a63;
+  --champagne: #8fc0de;
+  --lilac: #a9d3ea;
+  --on-plum: #ffffff;
+  --night: #1b2730;
+  /* اللون المميز (سماوي فاتح): الاسم gold قديم، بس بيتحكم في اللون المميز في الموقع */
+  --gold: #8fc0de;
+  --gold-dark: #2f6f93;
+  --gold-soft: #a9d3ea;
+  --on-gold: #1b2730;
+  --error: #b3261e;
+  --ok: #2e6b4f;
+  --sky-soft: #e2eff8;
+  --sky: #8fc0de;
+  --radius: 16px;
+  --radius-sm: 10px;
+  --nav-bg: rgba(250, 246, 239, 0.92);
+  --shadow: rgba(38, 34, 29, 0.16);
+  --hero-bg: #1b2730;
+  --grad-accent: linear-gradient(90deg, #7fb4d6, #d9c9ae);
+  --grad-dark: linear-gradient(135deg, #1b2730 0%, #27404f 60%, #3a6079 100%);
+  --font-display: "Playfair Display", "El Messiri", serif;
+  --font-body: "Cairo", system-ui, sans-serif;
+
+  /* خلفية اختيارية: حطي صورة اسمها bg.jpg في public/images وهتظهر ورا الموقع تحت طبقة فاتحة */
+  --bg-photo: url("/images/bg.jpg");
+  --bg-veil: rgba(251, 248, 242, 0.90);
+  --bg-base: #fbf8f2;
+  --band-paper: #fffdf9;
+  --band-blush: #efe6d8;
+  --band-sky: #e2eff8;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --porcelain: #12171b;
+  --paper: #1a2127;
+  --ink: #ece6dc;
+  --muted: #a79f93;
+  --line: #2b353d;
+  --blush: #232c33;
+  --sand: #4b4638;
+  --plum: #8cc4e6;
+  --plum-dark: #bfe0f3;
+  --champagne: #4f7f9b;
+  --gold: #8cc4e6;
+  --gold-dark: #8cc4e6;
+  --gold-soft: #bfe0f3;
+  --on-gold: #10202b;
+  --on-plum: #10202b;
+  --error: #ff8a80;
+  --ok: #7fd1a4;
+  --sky-soft: #1a2a35;
+  --sky: #8cc4e6;
+  --nav-bg: rgba(18, 23, 27, 0.92);
+  --shadow: rgba(0, 0, 0, 0.55);
+  --hero-bg: #12171b;
+  --grad-accent: linear-gradient(90deg, #4f7f9b, #8cc4e6);
+  --grad-dark: linear-gradient(135deg, #0e1317 0%, #18232b 60%, #243a49 100%);
+  --bg-veil: rgba(18, 23, 27, 0.92);
+  --bg-base: #12171b;
+  --band-paper: #1a2127;
+  --band-blush: #232c33;
+  --band-sky: #1a2a35;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: 1.02rem;
+  line-height: 1.8;
+  background: var(--porcelain);
+  color: var(--ink);
+  transition: background 0.3s, color 0.3s;
+}
+
+/* خلفية ثابتة ورا الصفحة كلها: صورة (لو موجودة) تحت طبقة شفافة عشان الكلام يفضل مقروء */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--bg-veil), var(--bg-veil)),
+    var(--bg-photo) center / cover no-repeat,
+    var(--bg-base);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+a:hover {
+  color: var(--plum);
+}
+
+img {
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+:focus-visible {
+  outline: 2px solid var(--plum);
+  outline-offset: 2px;
+}
+
+.page {
+  min-height: 70vh;
+}
+
+.container {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.section {
+  padding: 56px 0;
+}
+
+.page-title {
+  font-size: 2.4rem;
+  margin-bottom: 8px;
+}
+
+.page-head {
+  padding: 40px 0 8px;
+}
+
+/* أزرار */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 30px;
+  border: 1px solid var(--plum);
+  border-radius: 999px;
+  font-weight: 600;
+  transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.2s;
+}
+
+.btn--primary {
+  background: var(--plum);
+  color: var(--on-plum);
+}
+
+.btn--primary:hover {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--on-gold);
+}
+
+.btn--gold {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--on-gold);
+}
+
+.btn--gold:hover {
+  background: var(--gold-soft);
+  border-color: var(--gold-soft);
+  color: var(--on-gold);
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--plum);
+}
+
+.btn--ghost:hover {
+  background: var(--plum);
+  color: var(--on-plum);
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* فورم */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+  font-weight: 500;
+}
+
+.field input,
+.field select,
+.field textarea {
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: var(--plum);
+}
+
+.field--invalid input,
+.field--invalid select,
+.field--invalid textarea {
+  border-color: var(--error);
+}
+
+.field__error {
+  color: var(--error);
+  font-size: 0.85rem;
+  font-weight: 400;
+}
+
+.alert {
+  padding: 12px 16px;
+  margin-bottom: 20px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.alert--ok {
+  border-color: var(--ok);
+  color: var(--ok);
+}
+
+.alert--error {
+  border-color: var(--error);
+  color: var(--error);
+}
+
+.badge {
+  display: inline-block;
+  padding: 2px 12px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  background: var(--blush);
+  color: var(--gold-dark);
+}
+
+.badge--rent {
+  background: var(--gold);
+  color: var(--on-gold);
+}
+
+.empty {
+  padding: 56px 0;
+  color: var(--muted);
+}
+
+.empty .btn {
+  margin-top: 16px;
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding: 0 16px;
+  }
+
+  .page-title {
+    font-size: 1.9rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* أكورديون (أسئلة شائعة، تفاصيل المنتج) */
+.faq details {
+  margin-bottom: 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+}
+
+.faq summary {
+  padding: 14px 18px;
+  cursor: pointer;
+  font-weight: 700;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq summary::after {
+  content: "+";
+  font-size: 1.3rem;
+  font-weight: 400;
+  color: var(--plum);
+}
+
+.faq details[open] summary::after {
+  content: "−";
+}
+
+.faq details > :not(summary) {
+  padding: 0 18px 16px;
+  color: var(--muted);
+}
+
+.faq ul {
+  padding-inline-start: 36px;
+}
+
+/* صف المنتجات في الرئيسية: 4 كروت بتملا العرض كله من غير أماكن فاضية */
+.grid.grid--4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+@media (max-width: 1000px) {
+  .grid.grid--4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

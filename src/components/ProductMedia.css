@@ -1,0 +1,13 @@
+.setimg {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  background: var(--paper);
+}
+
+.setimg__part {
+  position: relative;
+  overflow: hidden;
+}

@@ -1,0 +1,22 @@
+.cprev {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.cprev__part {
+  stroke: rgba(38, 34, 29, 0.35);
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+  transition: fill 0.25s ease;
+}
+
+.cprev__line {
+  stroke: rgba(38, 34, 29, 0.35);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+}
+
+.cprev__ground {
+  fill: rgba(38, 34, 29, 0.1);
+}

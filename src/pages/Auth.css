@@ -1,0 +1,28 @@
+.auth {
+  max-width: 440px;
+  margin: 48px auto 0;
+  padding: 32px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+}
+
+.auth h1 {
+  margin-bottom: 20px;
+  font-size: 2rem;
+}
+
+.auth .btn {
+  width: 100%;
+}
+
+.auth__switch {
+  margin-top: 18px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.auth__switch a {
+  color: var(--plum);
+  font-weight: 700;
+}

@@ -1,0 +1,128 @@
+.footer {
+  --logo-gem: #a9d5f0;
+  margin-top: 72px;
+  background: var(--grad-dark);
+  color: #d3dde4;
+}
+
+.footer__grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1.3fr;
+  gap: 40px;
+  padding-top: 56px;
+  padding-bottom: 40px;
+}
+
+.footer__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.footer__brand:hover {
+  color: #a9d5f0;
+}
+
+.footer__about p {
+  max-width: 320px;
+  margin-bottom: 18px;
+}
+
+.footer__heading {
+  margin-bottom: 12px;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #a9d5f0;
+}
+
+.footer__about .footer__heading {
+  margin-bottom: 10px;
+}
+
+.footer__col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.footer__col a {
+  align-self: flex-start;
+  color: #d3dde4;
+  transition: color 0.2s, transform 0.2s;
+}
+
+.footer__col a:hover {
+  color: #a9d5f0;
+  transform: translateX(4px);
+}
+
+[dir="rtl"] .footer__col a:hover {
+  transform: translateX(-4px);
+}
+
+.footer__social {
+  display: flex;
+  gap: 10px;
+}
+
+.footer__social a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(169, 213, 240, 0.4);
+  border-radius: 50%;
+  color: #fff;
+  transition: background 0.2s, color 0.2s, transform 0.2s, border-color 0.2s;
+}
+
+.footer__social a:hover {
+  background: #a9d5f0;
+  border-color: #a9d5f0;
+  color: #1b2730;
+  transform: translateY(-3px);
+}
+
+.footer__social svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.footer__bottom {
+  padding: 16px 0;
+  border-top: 1px solid rgba(169, 213, 240, 0.2);
+  font-size: 0.9rem;
+  text-align: center;
+  color: #98a9b5;
+}
+
+@media (max-width: 900px) {
+  .footer__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .footer__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer__col a:hover,
+  .footer__social a:hover {
+    transform: none;
+  }
+}

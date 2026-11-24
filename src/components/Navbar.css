@@ -1,0 +1,278 @@
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+}
+
+/* صف واحد: لوجو، الروابط المهمة، الأزرار */
+.navbar__main {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 32px;
+  min-height: 68px;
+}
+
+.navbar__toggle {
+  display: none;
+}
+
+.navbar__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.navbar__brand:hover {
+  color: var(--ink);
+}
+
+.navbar__links {
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  gap: 16px;
+  width: 100%;
+  padding-inline: 24px;
+  white-space: nowrap;
+}
+
+.navbar__links a {
+  position: relative;
+  padding: 8px 0;
+  font-size: 0.97rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.navbar__links a::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transition: transform 0.2s ease;
+}
+
+.navbar__links a:hover::after,
+.navbar__links a.active::after {
+  transform: scaleX(1);
+}
+
+.navbar__links a:hover {
+  color: var(--ink);
+}
+
+.navbar__mobile-tools {
+  display: none;
+}
+
+.navbar__tools,
+.navbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.navbar__lang {
+  padding: 5px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  font-size: 0.88rem;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.navbar__lang:hover {
+  border-color: var(--gold);
+  color: var(--gold-dark);
+}
+
+.navbar__icon {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
+  transition: background 0.2s;
+}
+
+.navbar__icon:hover {
+  background: var(--blush);
+  color: var(--ink);
+}
+
+.navbar__icon svg,
+.navbar__account svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.navbar__account {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.navbar__account:hover {
+  background: var(--blush);
+  color: var(--ink);
+}
+
+.navbar__count {
+  position: absolute;
+  top: 1px;
+  inset-inline-end: 0;
+  min-width: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--gold);
+  color: var(--on-gold);
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 18px;
+  text-align: center;
+}
+
+/* شريط البحث بيفتح تحت الصف */
+.navbar__searchbar {
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.navbar__searchbar-inner {
+  display: flex;
+  gap: 12px;
+  max-width: 760px;
+  padding-block: 14px;
+}
+
+.navbar__searchbar input {
+  flex: 1;
+  min-width: 0;
+  padding: 11px 20px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--porcelain);
+}
+
+.navbar__searchbar input:focus {
+  border-color: var(--gold);
+  outline: none;
+}
+
+@media (max-width: 1100px) {
+  .navbar__account span {
+    display: none;
+  }
+
+  .navbar__links {
+    padding-inline: 8px;
+  }
+}
+
+/* موبايل وتابلت: القايمة بتتفتح بزرار */
+@media (max-width: 900px) {
+  .navbar__main {
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas:
+      "toggle brand actions"
+      "nav nav nav";
+    gap: 0 12px;
+    min-height: 64px;
+  }
+
+  .navbar__toggle {
+    grid-area: toggle;
+    display: block;
+    padding: 8px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: transparent;
+  }
+
+  .navbar__toggle span {
+    display: block;
+    width: 20px;
+    height: 2px;
+    margin: 4px 0;
+    background: var(--ink);
+  }
+
+  .navbar__brand {
+    grid-area: brand;
+    font-size: 1.3rem;
+  }
+
+  .navbar__actions {
+    grid-area: actions;
+    gap: 2px;
+  }
+
+  .navbar__actions .navbar__tools {
+    display: none;
+  }
+
+  .navbar__nav {
+    grid-area: nav;
+    display: none;
+    border-top: 1px solid var(--line);
+  }
+
+  .navbar__nav.is-open {
+    display: block;
+  }
+
+  .navbar__links {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 6px 0;
+  }
+
+  .navbar__links a {
+    padding: 12px 4px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .navbar__links a::after {
+    display: none;
+  }
+
+  .navbar__links a.active {
+    color: var(--gold-dark);
+  }
+
+  .navbar__mobile-tools {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 4px;
+  }
+}

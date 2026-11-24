@@ -1,0 +1,124 @@
+.pcard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 0 0 16px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+  box-shadow: none;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+/* هايلايت من تحت بيتفتح لما تقفي على الكارت */
+.pcard::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  bottom: 0;
+  width: 0;
+  height: 4px;
+  background: var(--grad-accent);
+  transition: width 0.35s ease;
+}
+
+.pcard:hover,
+.pcard:focus-within {
+  transform: translateY(-2px);
+  border-color: var(--champagne);
+  box-shadow: 0 14px 28px -18px var(--shadow);
+}
+
+.pcard:hover::after,
+.pcard:focus-within::after {
+  width: 100%;
+}
+
+.pcard__media {
+  position: relative;
+  display: block;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: 0;
+  background: var(--sky-soft);
+}
+
+.pcard__media .pimg {
+  transition: transform 0.5s ease;
+}
+
+.pcard:hover .pcard__media .pimg {
+  transform: scale(1.03);
+}
+
+.pcard__name,
+.pcard__prices {
+  padding-inline: 14px;
+}
+
+.pcard__name {
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.pcard__name a:hover {
+  color: var(--plum);
+}
+
+.pcard__prices {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+.pcard__prices strong {
+  color: var(--gold-dark);
+  font-weight: 700;
+}
+
+.pcard__tag,
+.pcard__save {
+  position: absolute;
+  top: 10px;
+  z-index: 2;
+  padding: 2px 12px;
+  border-radius: 999px;
+  background: var(--paper);
+  box-shadow: 0 4px 12px var(--shadow);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.pcard__tag {
+  inset-inline-start: 10px;
+}
+
+.pcard__save {
+  inset-inline-end: 10px;
+  background: var(--gold);
+  color: var(--on-gold);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pcard,
+  .pcard__media .pimg {
+    transition: none;
+  }
+
+  .pcard:hover,
+  .pcard:focus-within,
+  .pcard:hover .pcard__media .pimg {
+    transform: none;
+  }
+}
+
+.pcard::after {
+  display: none;
+}
